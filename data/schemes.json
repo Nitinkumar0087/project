@@ -1,0 +1,223 @@
+[
+  {
+    "id": 1,
+    "name": "Ayushman Bharat PM-JAY",
+    "description": "Provides cashless health insurance for eligible low-income families across India for secondary and tertiary care hospitalization.",
+    "benefit": "Health insurance coverage up to ₹5,00,000 per family per year across impaneled public and private hospitals.",
+    "category": "Health Insurance",
+    "state": "All India",
+    "tags": ["health", "insurance", "hospital", "medical", "cashless", "treatment", "pmjay"],
+    "documents": [
+      "Aadhaar Card",
+      "Ration Card",
+      "Mobile Number"
+    ],
+    "officialLink": "https://pmjay.gov.in",
+    "eligibility": {
+      "maxIncome": 300000,
+      "minAge": 0,
+      "gender": "any"
+    }
+  },
+  {
+    "id": 2,
+    "name": "Janani Suraksha Yojana (JSY)",
+    "description": "Safe motherhood intervention under the National Health Mission encouraging institutional delivery among pregnant women.",
+    "benefit": "Direct cash assistance up to ₹1,400 for institutional delivery and post-natal care support.",
+    "category": "Maternal & Child Health",
+    "state": "All India",
+    "tags": ["women", "pregnant", "maternal", "delivery", "mother", "child", "healthcare"],
+    "documents": [
+      "Aadhaar Card",
+      "Pregnancy Registration (MCP Card)",
+      "Bank Passbook"
+    ],
+    "officialLink": "https://nhm.gov.in",
+    "eligibility": {
+      "gender": "female",
+      "pregnant": true
+    }
+  },
+  {
+    "id": 3,
+    "name": "Janani Shishu Suraksha Karyakram (JSSK)",
+    "description": "Free healthcare services for pregnant women and sick newborns receiving treatment in public health institutions.",
+    "benefit": "Free delivery, medicines, diagnostics, food during hospital stay, and free emergency referral transport.",
+    "category": "Maternal & Child Health",
+    "state": "All India",
+    "tags": ["women", "pregnant", "maternal", "newborn", "free delivery", "hospitalization"],
+    "documents": [
+      "Aadhaar Card",
+      "Hospital Registration"
+    ],
+    "officialLink": "https://nhm.gov.in",
+    "eligibility": {
+      "gender": "female",
+      "pregnant": true
+    }
+  },
+  {
+    "id": 4,
+    "name": "Pradhan Mantri Surakshit Matritva Abhiyan (PMSMA)",
+    "description": "Comprehensive and quality antenatal care services for pregnant women provided free on the 9th of every month.",
+    "benefit": "Free medical check-ups, specialist consultations, and diagnostic tests for pregnant women in second & third trimesters.",
+    "category": "Maternal & Child Health",
+    "state": "All India",
+    "tags": ["women", "pregnant", "maternal", "antenatal", "checkup", "health"],
+    "documents": [
+      "Aadhaar Card",
+      "MCP Registration Card"
+    ],
+    "officialLink": "https://pmsma.nhp.gov.in",
+    "eligibility": {
+      "gender": "female",
+      "pregnant": true
+    }
+  },
+  {
+    "id": 5,
+    "name": "National Programme for Health Care of the Elderly (NPHCE)",
+    "description": "Dedicated healthcare and wellness support system for senior citizens at primary and district hospital levels.",
+    "benefit": "Free geriatric care, specialized health check-ups, free medicines, and dedicated senior citizen OPD wards.",
+    "category": "Senior Healthcare",
+    "state": "All India",
+    "tags": ["senior citizen", "elderly", "old age", "health", "geriatric", "hospital"],
+    "documents": [
+      "Age Proof (Aadhaar / Voter ID)",
+      "Medical History Records"
+    ],
+    "officialLink": "https://nhm.gov.in",
+    "eligibility": {
+      "minAge": 60,
+      "seniorCitizen": true
+    }
+  },
+  {
+    "id": 6,
+    "name": "Ayushman Vaya Vandana Card (PM-JAY 70+)",
+    "description": "Universal health coverage for all senior citizens aged 70 and above across India regardless of socio-economic status.",
+    "benefit": "Free cashless health insurance cover up to ₹5,00,000 per year for senior citizens aged 70+ for hospital treatment.",
+    "category": "Senior Healthcare",
+    "state": "All India",
+    "tags": ["senior citizen", "elderly", "70+", "health insurance", "ayushman", "hospitalization"],
+    "documents": [
+      "Aadhaar Card (with verified age 70+)",
+      "Mobile Number"
+    ],
+    "officialLink": "https://beneficiary.nha.gov.in",
+    "eligibility": {
+      "minAge": 70,
+      "seniorCitizen": true
+    }
+  },
+  {
+    "id": 7,
+    "name": "Rashtriya Vayoshri Yojana (RVY)",
+    "description": "Government scheme providing physical aids and assisted-living devices for low-income senior citizens and disabled individuals.",
+    "benefit": "Free supply of hearing aids, wheelchairs, walking sticks, spectacles, and orthopedic supportive devices.",
+    "category": "Disability Support",
+    "state": "All India",
+    "tags": ["senior citizen", "disability", "disabled", "medical aids", "wheelchair", "hearing aid"],
+    "documents": [
+      "Age Proof / Disability Certificate",
+      "BPL / Income Certificate",
+      "Aadhaar Card"
+    ],
+    "officialLink": "https://socialjustice.gov.in",
+    "eligibility": {
+      "minAge": 60,
+      "maxIncome": 200000,
+      "disability": true
+    }
+  },
+  {
+    "id": 8,
+    "name": "Unique Disability ID (UDID) Health Support",
+    "description": "Universal healthcare access and specialized medical assistance for persons with disabilities (PwD) across India.",
+    "benefit": "Free assistive devices, specialized medical rehabilitation, concessional treatment in government hospitals, and health grants.",
+    "category": "Disability Support",
+    "state": "All India",
+    "tags": ["disability", "disabled", "pwd", "health", "rehabilitation", "medical aid"],
+    "documents": [
+      "Disability Certificate (40%+ disability)",
+      "Aadhaar Card",
+      "Passport Size Photo"
+    ],
+    "officialLink": "https://www.swavlambancard.gov.in",
+    "eligibility": {
+      "disability": true
+    }
+  },
+  {
+    "id": 9,
+    "name": "UP Mukhyamantri Jan Arogya Yojana",
+    "description": "Uttar Pradesh state health scheme providing financial protection for medical treatment to vulnerable UP families.",
+    "benefit": "Cashless hospitalization coverage up to ₹5,00,000 per family per year for secondary and tertiary care in UP.",
+    "category": "State Health Schemes",
+    "state": "Uttar Pradesh",
+    "tags": ["uttar pradesh", "up", "health insurance", "hospitalization", "cashless", "state scheme"],
+    "documents": [
+      "UP Domicile Certificate",
+      "Ration Card / Income Certificate",
+      "Aadhaar Card"
+    ],
+    "officialLink": "https://sec.up.gov.in",
+    "eligibility": {
+      "maxIncome": 250000
+    }
+  },
+  {
+    "id": 10,
+    "name": "Mahatma Jyotirao Phule Jan Arogya Yojana (MJPJAY)",
+    "description": "Maharashtra government health insurance scheme offering cashless medical treatment for identified surgeries & therapies.",
+    "benefit": "Cashless hospitalization up to ₹5,00,000 per family per year in empanelled hospitals across Maharashtra.",
+    "category": "State Health Schemes",
+    "state": "Maharashtra",
+    "tags": ["maharashtra", "mh", "health insurance", "hospitalization", "surgery", "cashless"],
+    "documents": [
+      "Maharashtra Domicile Certificate",
+      "Ration Card (Yellow/Orange)",
+      "Aadhaar Card"
+    ],
+    "officialLink": "https://www.jeevandayee.gov.in",
+    "eligibility": {
+      "maxIncome": 300000
+    }
+  },
+  {
+    "id": 11,
+    "name": "Delhi Arogya Kosh (DAK)",
+    "description": "Financial medical assistance scheme by Delhi Government for residents undergoing costly surgeries and treatments.",
+    "benefit": "Financial grant up to ₹5,00,000 for specialized surgical procedures, diagnostic tests, and life-saving treatments in Delhi.",
+    "category": "Medical Assistance",
+    "state": "Delhi",
+    "tags": ["delhi", "dl", "medical assistance", "treatment", "surgery", "hospital grant"],
+    "documents": [
+      "Delhi Voter ID / Domicile Proof",
+      "Income Certificate",
+      "Hospital Treatment Estimate"
+    ],
+    "officialLink": "https://health.delhi.gov.in",
+    "eligibility": {
+      "maxIncome": 300000
+    }
+  },
+  {
+    "id": 12,
+    "name": "Health Minister's Cancer Patient Fund (HMCPF - RAN)",
+    "description": "Financial assistance under Rashtriya Arogya Nidhi for low-income patients suffering from cancer and critical illnesses.",
+    "benefit": "Direct financial aid up to ₹5,00,000 for cancer treatment in Regional Cancer Centres and super-specialty government hospitals.",
+    "category": "Medical Assistance",
+    "state": "All India",
+    "tags": ["cancer", "treatment", "medical assistance", "critical illness", "hospital grant", "ran"],
+    "documents": [
+      "Income Certificate (Below Poverty Line)",
+      "Medical Certificate / Cancer Diagnosis Report",
+      "Aadhaar Card"
+    ],
+    "officialLink": "https://main.mohfw.gov.in",
+    "eligibility": {
+      "maxIncome": 200000
+    }
+  }
+]
