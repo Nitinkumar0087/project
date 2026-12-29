@@ -1,0 +1,411 @@
+@import "tailwindcss";
+
+@variant dark (&:where(.dark *));
+
+/* Base HTML & Body Root Layout Frame Settings */
+html {
+  min-height: 100dvh;
+  background-color: #f8fafc;
+  color: #0f172a;
+}
+
+html.dark {
+  background-color: #030712;
+  color: #f9fafb;
+}
+
+body {
+  min-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  background-color: inherit;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Smooth Page Animation */
+
+.page-animation {
+  animation: fadeIn 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+
+@keyframes fadeIn {
+
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #94a3b8;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #475569;
+}
+
+/* Chat message animations */
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.chat-msg-ai {
+  animation: slideInLeft 0.35s ease-out;
+}
+.chat-msg-user {
+  animation: slideInRight 0.35s ease-out;
+}
+.fade-in-up {
+  animation: fadeInUp 0.4s ease-out;
+}
+
+/* Typing dots animation */
+@keyframes typingBounce {
+  0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+  40% { transform: scale(1); opacity: 1; }
+}
+.typing-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #3b82f6;
+  animation: typingBounce 1.2s infinite ease-in-out;
+}
+.typing-dot:nth-child(2) { animation-delay: 0.15s; }
+.typing-dot:nth-child(3) { animation-delay: 0.3s; }
+
+/* Pulse ring for voice */
+@keyframes pulseRing {
+  0% { box-shadow: 0 0 0 0 rgba(59,130,246,0.5); }
+  70% { box-shadow: 0 0 0 20px rgba(59,130,246,0); }
+  100% { box-shadow: 0 0 0 0 rgba(59,130,246,0); }
+}
+.pulse-ring {
+  animation: pulseRing 1.8s infinite;
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Sidebar scrollbar */
+.sidebar-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+.sidebar-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.2);
+  border-radius: 999px;
+}
+
+/* Smooth transitions for all interactive elements */
+a, button, input, select, textarea, [role="button"], .card, .interactive-element {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform;
+  transition-duration: 200ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-animation, .chat-msg-ai, .chat-msg-user, .fade-in-up, .pulse-ring,
+  a, button, input, select, textarea, [role="button"], .card, .interactive-element {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+button:active:not(:disabled), a:active:not(.no-scale) {
+  transform: scale(0.98);
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Modal and menu opening animations */
+@keyframes modalFadeIn {
+  from { opacity: 0; transform: scale(0.97) translateY(8px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+.modal-animation {
+  animation: modalFadeIn 0.2s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes overlayFadeIn {
+  from { opacity: 0; backdrop-filter: blur(0px); }
+  to { opacity: 1; backdrop-filter: blur(4px); }
+}
+.overlay-animation {
+  animation: overlayFadeIn 0.2s ease-out forwards;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.mobile-menu-animation {
+  animation: slideDown 0.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* Skeleton Loading Pulse */
+@keyframes skeletonPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+.skeleton-pulse {
+  animation: skeletonPulse 1.5s infinite ease-in-out;
+  background-color: #f1f5f9;
+}
+.dark .skeleton-pulse {
+  background-color: #334155;
+}
+
+/* Accessibility Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Health score circle animation */
+@keyframes circleGrow {
+  from { stroke-dashoffset: 314; }
+}
+.circle-progress {
+  animation: circleGrow 1.5s ease-out forwards;
+}
+
+/* Streaming cursor (blinking block at end of streaming text) */
+@keyframes blinkCursor {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+.streaming-cursor::after {
+  content: "▋";
+  display: inline-block;
+  animation: blinkCursor 0.8s infinite;
+  color: #3b82f6;
+  margin-left: 2px;
+  font-weight: bold;
+}
+
+/* Emergency pulse — red border pulse for emergency messages */
+@keyframes emergencyPulse {
+  0% { box-shadow: 0 0 0 0 rgba(239,68,68,0.6); }
+  70% { box-shadow: 0 0 0 12px rgba(239,68,68,0); }
+  100% { box-shadow: 0 0 0 0 rgba(239,68,68,0); }
+}
+.emergency-pulse {
+  animation: emergencyPulse 2s infinite;
+  border: 2px solid rgb(239,68,68);
+}
+
+/* Chat history drawer slide-in */
+@keyframes drawerSlideIn {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+.chat-history-drawer {
+  animation: drawerSlideIn 0.3s ease-out;
+}
+
+/* Suggestion chip hover */
+.suggestion-chip {
+  transition: all 0.2s ease;
+}
+.suggestion-chip:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(59,130,246,0.2);
+}
+
+/* Integration action button hover */
+.integration-btn {
+  transition: all 0.2s ease;
+}
+.integration-btn:hover {
+  transform: translateY(-1px);
+}
+
+/* Emergency button — red gradient with continuous subtle pulse */
+@keyframes emergencyBtnPulse {
+  0% { box-shadow: 0 0 0 0 rgba(239,68,68,0.5); }
+  70% { box-shadow: 0 0 0 10px rgba(239,68,68,0); }
+  100% { box-shadow: 0 0 0 0 rgba(239,68,68,0); }
+}
+.emergency-btn {
+  animation: emergencyBtnPulse 2.5s infinite;
+}
+
+/* Goal ring — circular progress animation for daily goals */
+@keyframes goalRingGrow {
+  from { stroke-dashoffset: 283; }
+}
+.goal-ring {
+  animation: goalRingGrow 1.2s ease-out forwards;
+}
+
+/* Timeline vertical line */
+.timeline-line::before {
+  content: "";
+  position: absolute;
+  left: 15px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, #3b82f6, #e5e7eb);
+}
+
+/* Countdown banner for report auto-redirect */
+@keyframes countdownPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+.countdown-banner {
+  animation: countdownPulse 1s infinite;
+}
+
+/* Abnormal row tint for report parameters */
+.abnormal-row {
+  background-color: rgba(251,191,36,0.08);
+}
+.abnormal-row-critical {
+  background-color: rgba(239,68,68,0.1);
+}
+.dark .abnormal-row {
+  background-color: rgba(251,191,36,0.12);
+}
+.dark .abnormal-row-critical {
+  background-color: rgba(239,68,68,0.15);
+}
+
+/* Premium Staggered Entrance Animations for Dashboard & Cards */
+@keyframes dashboardFadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-dash-header {
+  animation: dashboardFadeInUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-dash-card {
+  opacity: 0;
+  animation: dashboardFadeInUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Short staggered animation delays */
+.delay-1 { animation-delay: 50ms; }
+.delay-2 { animation-delay: 100ms; }
+.delay-3 { animation-delay: 150ms; }
+.delay-4 { animation-delay: 200ms; }
+.delay-5 { animation-delay: 250ms; }
+.delay-6 { animation-delay: 300ms; }
+
+/* Medicine Page Soft Pulse Animation (Runs 3 times then settles, avoiding continuous flashing) */
+@keyframes medActivePulse {
+  0%, 100% {
+    border-color: rgba(59, 130, 246, 0.3);
+    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.3);
+  }
+  50% {
+    border-color: rgba(59, 130, 246, 0.8);
+    box-shadow: 0 0 0 6px rgba(59, 130, 246, 0.15);
+  }
+}
+
+.animate-med-pulse {
+  animation: medActivePulse 2s ease-in-out;
+  animation-iteration-count: 3;
+  border-width: 2px !important;
+}
+
+/* Chat Extra Elements Subtle Fade-In */
+@keyframes chatExtraFade {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.chat-extra-fade {
+  animation: chatExtraFade 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Respect user prefers-reduced-motion settings */
+@media (prefers-reduced-motion: reduce) {
+  .animate-dash-header,
+  .animate-dash-card,
+  .animate-med-pulse,
+  .chat-extra-fade {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transform: none !important;
+  }
+}
+
+/* Premium Loading UI - ECG and Logo Glow */
+@keyframes ecgTravel {
+  0% { transform: translateX(-120%); opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translateX(120%); opacity: 0; }
+}
+
+.ecg-line-anim {
+  animation: ecgTravel 2.5s infinite linear;
+}
+
+@keyframes logoGlowPulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(37, 99, 235, 0.2); }
+  50% { box-shadow: 0 0 45px rgba(37, 99, 235, 0.7); }
+}
+
+.logo-glow-anim {
+  animation: logoGlowPulse 2.5s infinite ease-in-out;
+}
